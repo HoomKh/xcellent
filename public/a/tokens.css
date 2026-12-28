@@ -1,0 +1,20 @@
+/* Design tokens. Load this first. Nothing else may hard-code a colour, a size or a duration.
+   The colours below are the first mood, "gold". moods.js replaces them, with the same names, for the other moods. */
+
+@font-face { font-family: "Mona Sans"; src: url(fonts/mona-sans-latin.woff2) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+@font-face { font-family: "Estedad KSHD"; src: url(fonts/estedad-kshd-arabic.woff2) format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200F, U+FB50-FDFF, U+FE70-FEFF, U+00AB, U+00BB; }
+
+:root {
+  /* gold: the one accent   lit: the same on paper   dark, white: text   paper: the ground of the enquiry   calm: the quiet side behind the words */
+  --gold: #ffbe5c; --lit: #ffbe5c; --dark: #141726; --white: #fffdf9; --paper: #fbf6ec; --calm: #080b17;
+
+  /* type */
+  --font: "Mona Sans", "Estedad KSHD", "Helvetica Neue", Arial, "Geeza Pro", Tahoma, sans-serif;
+  --t-1: clamp(54px, min(8.8vw, 17vh), 176px);
+  --t-2: clamp(40px, min(6vw, 11.4vh), 118px);
+  --t-body: clamp(18px, 1.45vw, 23px);
+
+  /* page edge, height of the bar of seven, motion */
+  --side: max(5vw, 20px); --bar: 80px; --ease: cubic-bezier(.2, .75, .15, 1);
+  --ui: var(--white);
+}

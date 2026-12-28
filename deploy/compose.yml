@@ -1,0 +1,34 @@
+# One server: the site, and Caddy in front of it for https. From the project folder:
+#   cp deploy/preview.env.example deploy/server.env      (fill it in)
+#   docker compose -f deploy/compose.yml --env-file deploy/server.env up -d --build
+services:
+  site:
+    build: ..
+    restart: unless-stopped
+    env_file: server.env
+    environment:
+      TRUST_PROXY: "1"
+      BACKUP_COPY_DIR: /copies
+    volumes:
+      - data:/data
+      - copies:/copies
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 768m
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [site]
+    environment:
+      SITE_HOST: ${SITE_HOST:?write the address in deploy/server.env}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy:/data
+volumes:
+  data:
+  # put this one on a second disk or a storage box: a copy beside the original is no copy
+  copies:
+  caddy:

@@ -1,0 +1,34 @@
+# Lets GitHub do it: tests on every change, and a new copy after every push to main.
+# To turn it on, save this file as .github/workflows/test.yml (git needs a sign-in with the "workflow" right for that, or add it on github.com).
+name: test and publish
+on:
+  push: { branches: [main] }
+  pull_request:
+  schedule: [{ cron: '0 5 * * 1' }]
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm test
+      - run: npm run eval
+  # only this job may write, and only to the branch GitHub Pages serves
+  publish:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write }
+    concurrency: { group: pages, cancel-in-progress: true }
+    steps:
+      - uses: actions/checkout@v5
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - env: { TOKEN: '${{ github.token }}' }
+        run: PAGES_REMOTE="https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" sh deploy/pages.sh

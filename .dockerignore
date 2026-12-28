@@ -1,0 +1,11 @@
+.env
+.git
+.github
+data
+docs
+deploy
+test
+node_modules
+dist
+*.md
+*.command

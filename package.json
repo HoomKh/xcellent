@@ -1,0 +1,15 @@
+{
+  "name": "xcellent-site",
+  "private": true,
+  "version": "0.4.0",
+  "type": "module",
+  "description": "Investor website with a private staff panel. No packages to install: Node 22.18 or newer is enough.",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.ts",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=6 test/*.test.ts",
+    "eval": "node --disable-warning=ExperimentalWarning test/eval.ts",
+    "export": "node --disable-warning=ExperimentalWarning src/pages/export.ts",
+    "publish:pages": "npm test && sh deploy/pages.sh"
+  }
+}
