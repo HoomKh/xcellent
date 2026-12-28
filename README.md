@@ -30,7 +30,23 @@ Site: http://localhost:4400/en/ · Panel: http://localhost:4400/staff/
 
 The first start creates a `.env` file from [.env.example](.env.example). An OpenRouter key in it turns the models on. The file is ignored by git and must never be committed.
 
-For a server there is a `Dockerfile` and a ready setup in [deploy/](deploy/). The site refuses to start with unsafe settings and says which one.
+### Online, on Railway
+
+Point a Railway service at this repository and generate a domain for it. [railway.json](railway.json) and the `Dockerfile` do the rest. It needs three variables:
+
+```
+DEMO=on
+PREVIEW_PASSWORD=     at least 10 characters. Visitors need it before they see anything
+OPENROUTER_API_KEY=   optional
+```
+
+Without a volume the demo starts fresh after every release. To keep its data, add a volume at `/data` and set `RAILWAY_RUN_UID=0`.
+
+### Online, on your own server
+
+A ready setup with Docker and automatic https is in [deploy/](deploy/).
+
+The site refuses to start with unsafe settings and says which one.
 
 ## Publish the copy
 

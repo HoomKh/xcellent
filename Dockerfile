@@ -1,5 +1,6 @@
 # Nothing is installed from npm: the site is this folder and Node.
 FROM node:22-alpine
+# Railway builds this file too: see railway.json
 ENV NODE_ENV=production XC_DATA=/data PORT=8080 HOST=0.0.0.0
 WORKDIR /app
 COPY package.json ./

@@ -17,11 +17,14 @@ const v = (k: string, d = '') => process.env[k] ?? fromFile[k] ?? d;
 
 export const DATA = process.env.XC_DATA || join(ROOT, 'data'); mkdirSync(DATA, { recursive: true });
 for (const [p, m] of [[DATA, 0o700], [file, 0o600]] as const) try { chmodSync(p, m); } catch {} // enquiries and the key: for this user only
-export const PORT = +v('PORT', '4400'), SITE_URL = v('SITE_URL', `http://localhost:${PORT}`).replace(/\/$/, '');
-export const DEMO = v('DEMO') === 'on', STAFF_PASSWORD = v('STAFF_PASSWORD');
+/* Railway tells the program its public address, so nobody has to type it. An address of a private computer, copied along by mistake, does not count there */
+const own = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?\/?$/, rail = v('RAILWAY_PUBLIC_DOMAIN');
+export const PORT = +v('PORT', '4400'), SITE_URL = (rail && (!v('SITE_URL') || own.test(v('SITE_URL'))) ? `https://${rail}` : v('SITE_URL') || `http://localhost:${PORT}`).replace(/\/$/, '');
+/* behind the preview password the invented accounts open with one click. Their own password can stay a secret nobody knows */
+export const DEMO = v('DEMO') === 'on', STAFF_PASSWORD = v('STAFF_PASSWORD') || (DEMO && v('PREVIEW_PASSWORD') ? randomUUID() : '');
 /* ---- on a server ---- */
-export const LIVE_HOST = !/^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/.test(SITE_URL); // the site has an address on the internet
-export const GATE = v('PREVIEW_PASSWORD'), HOST = v('HOST') || (DEMO && !GATE ? '127.0.0.1' : ''), TRUST = Math.max(0, Math.min(5, Math.floor(+v('TRUST_PROXY', '0')) || 0));
+export const LIVE_HOST = !own.test(SITE_URL); // the site has an address on the internet
+export const GATE = v('PREVIEW_PASSWORD'), HOST = v('HOST') || (DEMO && !GATE ? '127.0.0.1' : ''), REAL_IP = v('REAL_IP_HEADER', v('RAILWAY_ENVIRONMENT_NAME') || rail ? 'x-real-ip' : '').toLowerCase(), TRUST = Math.max(0, Math.min(5, Math.floor(+v('TRUST_PROXY', '0')) || 0));
 export const ADMIN = { email: v('ADMIN_EMAIL'), pass: v('ADMIN_PASSWORD') }, AI_DAY = { calls: +v('AI_DAILY_CALLS', '3000') || 0, usd: +v('AI_DAILY_USD', '2') || 0 }, BACKUP_COPY = v('BACKUP_COPY_DIR');
 export const INSIDE = randomUUID() + randomUUID(); // the site's own checks prove who they are with this. New at every start, never leaves the process
 /* what must not go online like this. The site refuses to start and says why */

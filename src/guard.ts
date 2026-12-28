@@ -1,12 +1,13 @@
 /* Who is knocking, how often, and whether this door is open to them at all. */
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage } from 'node:http';
-import { DEMO, GATE, INSIDE, LIVE_HOST, SITE_URL, TRUST } from './config.ts';
+import { DEMO, GATE, INSIDE, LIVE_HOST, REAL_IP, SITE_URL, TRUST } from './config.ts';
 import { setting, setSetting } from './db.ts';
 import { Bad } from './bad.ts';
 
-/* the visitor's address. Behind a proxy it is the entry that our own proxy added, counted from the right: what a visitor writes there himself is never read */
-export const addressOf = (rq: IncomingMessage) => { const own = rq.socket.remoteAddress || '', far = TRUST ? String(rq.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean) : []; return (TRUST ? far[Math.max(0, far.length - TRUST)] : '') || own; };
+/* the visitor's address. Behind a proxy it is the entry that our own proxy added, counted from the right: what a visitor writes there himself is never read.
+   Some hosts write it into a header of their own instead */
+export const addressOf = (rq: IncomingMessage) => { const own = rq.socket.remoteAddress || ''; if (REAL_IP) return String(rq.headers[REAL_IP] || '').trim() || own; const far = TRUST ? String(rq.headers['x-forwarded-for'] || '').split(',').map(x => x.trim()).filter(Boolean) : []; return (TRUST ? far[Math.max(0, far.length - TRUST)] : '') || own; };
 /* one household, one bucket: an IPv6 line is counted by its network, or it could change address with every request */
 export const bucket = (ip: string) => { const v4 = ip.match(/(\d+\.\d+\.\d+\.\d+)$/); return v4 ? v4[1] : ip.includes(':') ? ip.split('%')[0].split(':').slice(0, 4).join(':') : ip; };
 
