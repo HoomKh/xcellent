@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<title>Insights | Xcellent Global Investment Consultant</title>
+<subtitle>Short pieces on the decisions behind each service. Each one is written, reviewed and dated by name.</subtitle>
+<id>https://hoomkh.github.io/xcellent/en/insights/feed.xml</id>
+<link rel="self" type="application/atom+xml" href="https://hoomkh.github.io/xcellent/en/insights/feed.xml"/>
+<link rel="alternate" type="text/html" href="https://hoomkh.github.io/xcellent/en/insights/"/>
+<updated>2026-12-18T08:00:00.000Z</updated>
+<author><name>Xcellent Global Investment Consultant L.L.C.</name></author>
+<entry><title>Write the criteria before you see the deal</title><id>https://hoomkh.github.io/xcellent/en/insights/write-the-criteria-first/</id><link rel="alternate" type="text/html" href="https://hoomkh.github.io/xcellent/en/insights/write-the-criteria-first/"/><published>2026-12-12T00:00:00.000Z</published><updated>2026-12-18T08:00:00.000Z</updated><summary>A good offer changes what you were looking for. A short list, written first, keeps the decision yours.</summary></entry>
+<entry><title>What a shortlist should tell you</title><id>https://hoomkh.github.io/xcellent/en/insights/what-a-shortlist-should-tell-you/</id><link rel="alternate" type="text/html" href="https://hoomkh.github.io/xcellent/en/insights/what-a-shortlist-should-tell-you/"/><published>2026-12-15T00:00:00.000Z</published><updated>2026-12-18T08:00:00.000Z</updated><summary>Three names on a page are not a shortlist. The reasons are the useful part, and so are the ones that were dropped.</summary></entry>
+<entry><title>Questions to ask of a proposal</title><id>https://hoomkh.github.io/xcellent/en/insights/questions-to-ask-of-a-proposal/</id><link rel="alternate" type="text/html" href="https://hoomkh.github.io/xcellent/en/insights/questions-to-ask-of-a-proposal/"/><published>2026-12-18T00:00:00.000Z</published><updated>2026-12-18T08:00:00.000Z</updated><summary>Before the numbers, ask what holds the proposal up. These questions show where to look first.</summary></entry>
+</feed>
